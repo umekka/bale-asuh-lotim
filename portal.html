@@ -12,7 +12,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; overflow-x: hidden; max-width: 100%; }
     .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #065f46 100%); }
     .tv-mode-bg { background: radial-gradient(circle at top right, #115e59, #0f172a 75%); }
     .prose-custom h4 { font-weight: 700; color: #0f766e; margin-top: 0.9rem; margin-bottom: 0.35rem; }
@@ -20,7 +20,7 @@
     .prose-custom ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.65rem; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
 
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-20 right-5 z-50 hidden px-4 py-2.5 rounded-xl shadow-xl text-white text-xs font-semibold transition-all"></div>
@@ -140,16 +140,16 @@
   <!-- ===================================================================== -->
   <!-- PORTAL PUBLIK UTAMA (DESAIN MINIMALIS & RINGKAS)                      -->
   <!-- ===================================================================== -->
-  <div id="normalPortalContainer">
+  <div id="normalPortalContainer" class="w-full overflow-x-hidden">
 
     <!-- NAVBAR -->
     <header class="bg-slate-900/95 backdrop-blur text-white sticky top-0 z-40 border-b border-white/10 shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-        <a href="#" class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 bg-white rounded-lg p-1 shadow flex items-center justify-center shrink-0 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+        <a href="#" class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-lg p-1 shadow flex items-center justify-center shrink-0 overflow-hidden">
             <img src="data:image/png;base64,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" alt="Logo Bale Asuh Lotim" class="w-full h-full object-contain">
           </div>
-          <div class="font-extrabold text-sm sm:text-base tracking-tight whitespace-nowrap truncate">BALE ASUH LOTIM</div>
+          <div class="font-extrabold text-[13px] sm:text-base tracking-tight whitespace-nowrap">BALE ASUH LOTIM</div>
         </a>
 
         <!-- Desktop Nav -->
@@ -167,7 +167,7 @@
           <button onclick="enterTvMode()" title="Mode Layar TV Command Center" class="hidden sm:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-teal-200 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
             <i class="fa-solid fa-tv"></i> TV
           </button>
-          <a href="index.html" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 px-3 py-1.5 rounded-lg text-xs font-bold shadow-xs transition">
+          <a href="index.html" class="inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-900 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold shadow-xs transition whitespace-nowrap">
             <i class="fa-solid fa-right-to-bracket"></i> <span class="hidden sm:inline">Login Petugas / OTA</span><span class="sm:hidden">Login</span>
           </a>
           <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="lg:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
@@ -220,41 +220,41 @@
 
     <!-- 2. LIVE IMPACT COUNTER (MINIMALIS & RAMPING) -->
     <section id="capaian" class="scroll-mt-20 max-w-7xl mx-auto px-4 -mt-6 relative z-20">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500 uppercase">Sasaran Terasuh</span>
-            <i class="fa-solid fa-children text-teal-600 text-sm"></i>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="bg-white rounded-xl p-3 sm:p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-start justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase leading-tight">Sasaran Terasuh</span>
+            <i class="fa-solid fa-children text-teal-600 text-sm shrink-0"></i>
           </div>
           <div id="statTerasuh" class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">0</div>
-          <div id="statTargetSub" class="text-[11px] text-slate-500 mt-0.5">dari 0 KRS Terverifikasi</div>
+          <div id="statTargetSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug">dari 0 KRS Terverifikasi</div>
         </div>
 
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500 uppercase">OTA Aktif</span>
-            <i class="fa-solid fa-hands-holding-child text-amber-500 text-sm"></i>
+        <div class="bg-white rounded-xl p-3 sm:p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-start justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase leading-tight">OTA Aktif</span>
+            <i class="fa-solid fa-hands-holding-child text-amber-500 text-sm shrink-0"></i>
           </div>
           <div id="statOta" class="text-2xl md:text-3xl font-extrabold text-amber-600 mt-1">0</div>
-          <div id="statRupiahSub" class="text-[11px] text-slate-500 mt-0.5 truncate">Gotong Royong: Rp 0</div>
+          <div id="statRupiahSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug break-words">Gotong Royong: Rp 0</div>
         </div>
 
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500 uppercase">Intervensi 90 Hari</span>
-            <i class="fa-solid fa-calendar-check text-sky-600 text-sm"></i>
+        <div class="bg-white rounded-xl p-3 sm:p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-start justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase leading-tight">Intervensi 90 Hari</span>
+            <i class="fa-solid fa-calendar-check text-sky-600 text-sm shrink-0"></i>
           </div>
           <div id="statBerjalan" class="text-2xl md:text-3xl font-extrabold text-sky-700 mt-1">0</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Sedang Berjalan Aktif</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Sedang Berjalan Aktif</div>
         </div>
 
-        <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/80">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-emerald-700 uppercase">Sasaran Lulus</span>
-            <i class="fa-solid fa-award text-emerald-600 text-sm"></i>
+        <div class="bg-white rounded-xl p-3 sm:p-3.5 shadow-sm border border-slate-200/80">
+          <div class="flex items-start justify-between gap-1">
+            <span class="text-[10px] sm:text-[11px] font-bold text-emerald-700 uppercase leading-tight">Sasaran Lulus</span>
+            <i class="fa-solid fa-award text-emerald-600 text-sm shrink-0"></i>
           </div>
           <div id="statLulus" class="text-2xl md:text-3xl font-extrabold text-emerald-700 mt-1">0</div>
-          <div class="text-[11px] text-emerald-600 mt-0.5">Graduasi Tuntas 3B</div>
+          <div class="text-[11px] text-emerald-600 mt-0.5 leading-snug">Graduasi Tuntas 3B</div>
         </div>
       </div>
       <div class="text-right text-[11px] text-slate-400 mt-1.5">
@@ -352,11 +352,11 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Adopt-a-Village &bull; 21 Kecamatan &amp; 254 Desa</span>
             <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">Katalog "Bantu Desa Asal"</h2>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <select id="filterDesaKec" onchange="resetDesaLimitAndRender()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white font-medium">
+          <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+            <select id="filterDesaKec" onchange="resetDesaLimitAndRender()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white font-medium w-full sm:w-auto">
               <option value="">Semua Kecamatan (21)</option>
             </select>
-            <input type="text" id="searchDesaInput" oninput="resetDesaLimitAndRender()" placeholder="Cari nama desa/kelurahan..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-52">
+            <input type="text" id="searchDesaInput" oninput="resetDesaLimitAndRender()" placeholder="Cari nama desa/kelurahan..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-full sm:w-52">
           </div>
         </div>
 
@@ -528,7 +528,7 @@
           <p class="text-xs text-teal-200 mt-1">Masukkan <strong>Username</strong> atau <strong>Nomor WhatsApp</strong> terdaftar untuk mengunduh E-Sertifikat ber-QR Code, Story WA/IG, dan LPJ perkembangan BB/TB.</p>
         </div>
 
-        <form onsubmit="cariLayananMandiriOta(event)" class="max-w-lg mx-auto flex gap-2 mb-6">
+        <form onsubmit="cariLayananMandiriOta(event)" class="max-w-lg mx-auto flex flex-col sm:flex-row gap-2 mb-6">
           <input type="text" id="inputCariOta" required placeholder="Ketik Username atau No. WA (0812...)" class="flex-1 rounded-xl px-3.5 py-2.5 text-xs md:text-sm text-slate-900 font-semibold outline-none">
           <button type="submit" id="btnCariOta" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-5 py-2.5 rounded-xl text-xs md:text-sm transition whitespace-nowrap">
             <i class="fa-solid fa-magnifying-glass mr-1"></i> Cek Data
